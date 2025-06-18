@@ -25,9 +25,9 @@ jobs:
     - name: List test classes
       run: find app/src/test/java -name '*Test.java'
     - name: Run unit tests
-      run: ./gradlew test --rerun-tasks --info
+      run: ./gradlew test --rerun-tasks --console=plain --info
     - name: Upload test report
       uses: actions/upload-artifact@v4
       with:
         name: test-report
-        path: app/build/reports/tests/test 
+        path: app/build/reports/tests/testDebugUnitTest
