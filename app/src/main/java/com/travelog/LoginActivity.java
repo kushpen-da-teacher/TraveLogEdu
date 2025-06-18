@@ -48,7 +48,7 @@ public class LoginActivity extends AppCompatActivity {
                 String email = emailEditText.getText().toString().trim();
                 String password = passwordEditText.getText().toString().trim();
                 if (email.isEmpty() || password.isEmpty()) {
-                    Log.w("LoginActivity", "Empty email or password field");
+                    Log.w("LoginActivity", "Empty email and/or password field");
                     Toast.makeText(LoginActivity.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
                 } else {
                     Log.i("LoginActivity", "Login successful, navigating to FeedActivity");
