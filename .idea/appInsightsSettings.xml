@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.travelog" />
+                  <option name="mobileSdkAppId" value="1:477382349095:android:f8fa3a6a6286e878e31902" />
+                  <option name="projectId" value="travelog-5023c" />
+                  <option name="projectNumber" value="477382349095" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

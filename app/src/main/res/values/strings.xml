@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">TraveLog</string>
+    <string-array name="traveler_levels">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string name="get_ai_insights">Get AI Insights</string>
+    <string name="ai_insights_hint">AI-generated insights will appear here</string>
 </resources>
