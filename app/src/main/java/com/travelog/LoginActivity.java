@@ -29,8 +29,6 @@ public class LoginActivity extends AppCompatActivity {
 
     EditText emailEditText;
     EditText passwordEditText;
-    Button loginButton;
-    TextView registerLinkTextView;
     
     private FirebaseAuth mAuth;
 
@@ -57,9 +55,7 @@ public class LoginActivity extends AppCompatActivity {
 
         emailEditText  = findViewById(R.id.et_email);
         passwordEditText = findViewById(R.id.et_password);
-        loginButton = findViewById(R.id.btn_login);
-        registerLinkTextView = findViewById(R.id.link_register);
-
+        Button loginButton = findViewById(R.id.btn_login);
         // Set up listeners and logic for your views
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -68,6 +64,8 @@ public class LoginActivity extends AppCompatActivity {
                 performLogin();
             }
         });
+
+        TextView registerLinkTextView = findViewById(R.id.link_register);
 
         registerLinkTextView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -89,10 +87,6 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Show loading state
-        loginButton.setEnabled(false);
-        loginButton.setText("Logging in...");
-
         // Perform Firebase authentication
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
@@ -112,10 +106,6 @@ public class LoginActivity extends AppCompatActivity {
                         
                         Toast.makeText(LoginActivity.this, errorMessage, Toast.LENGTH_LONG).show();
                     }
-                    
-                    // Reset button state
-                    loginButton.setEnabled(true);
-                    loginButton.setText("Login");
                 });
     }
 
