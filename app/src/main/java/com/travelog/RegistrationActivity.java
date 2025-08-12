@@ -1,0 +1,65 @@
+package com.travelog;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.travelog.utils.RegistrationManager;
+
+
+public class RegistrationActivity extends AppCompatActivity {
+
+    private static final String TAG = "RegistrationActivity";
+
+    private EditText emailEditText;
+    private EditText passwordEditText;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_registration);
+        Log.d(TAG, "onCreate: RegistrationActivity started");
+
+        emailEditText = findViewById(R.id.et_email);
+        passwordEditText = findViewById(R.id.et_password);
+
+
+        Button registerButton = findViewById(R.id.btn_register);
+        registerButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                registerButtonClick();
+            }
+        });
+
+    }
+
+    private void registerButtonClick() {
+        Log.d(TAG, "Register button clicked");
+
+        RegistrationManager registrationManager = new RegistrationManager(RegistrationActivity.this);
+        registrationManager.startRegistration(
+                emailEditText.getText().toString(),
+                passwordEditText.getText().toString(),
+                new RegistrationManager.OnResultCallback(){
+                    @Override
+                    public void onResult(boolean success, String message) {
+                        if (success) {
+                            Toast.makeText(RegistrationActivity.this, "Registration successful!", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(RegistrationActivity.this, LoginActivity.class);
+                            startActivity(intent);
+                            finish();
+                        }
+                        else {
+                            Toast.makeText(RegistrationActivity.this, "Registration failed: " + message, Toast.LENGTH_LONG).show();
+                        }
+                    }
+                });
+    }
+}

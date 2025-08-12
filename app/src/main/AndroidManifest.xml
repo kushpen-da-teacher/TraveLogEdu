@@ -14,14 +14,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TraveLog">
         <activity
-            android:name=".AddLogActivity"
+            android:name=".RegistrationActivity"
             android:exported="false" />
         <activity
             android:name=".FeedActivity"
             android:exported="false" />
-        <activity
-            android:name=".RegistrationActivity"
-            android:exported="true" />
         <activity
             android:name=".LoginActivity"
             android:exported="true">
