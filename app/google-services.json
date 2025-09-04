@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "477382349095",
+    "project_id": "travelog-5023c",
+    "storage_bucket": "travelog-5023c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:477382349095:android:f8fa3a6a6286e878e31902",
+        "android_client_info": {
+          "package_name": "com.travelog"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9kvz3IdwjBz93n3h-8CqIvBmCEph3hpY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

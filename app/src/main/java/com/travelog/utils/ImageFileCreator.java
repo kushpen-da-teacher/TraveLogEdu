@@ -1,4 +1,4 @@
-package com.travelog;
+package com.travelog.utils;
 
 import android.content.Context;
 import android.graphics.Bitmap;

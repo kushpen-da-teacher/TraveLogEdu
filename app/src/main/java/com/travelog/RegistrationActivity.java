@@ -6,11 +6,13 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.travelog.utils.RegistrationManager;
+import com.travelog.utils.UserImageSelector;
 
 
 public class RegistrationActivity extends AppCompatActivity {
@@ -19,6 +21,7 @@ public class RegistrationActivity extends AppCompatActivity {
 
     private EditText emailEditText;
     private EditText passwordEditText;
+    private UserImageSelector userImageSelector;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,12 +32,21 @@ public class RegistrationActivity extends AppCompatActivity {
         emailEditText = findViewById(R.id.et_email);
         passwordEditText = findViewById(R.id.et_password);
 
-
         Button registerButton = findViewById(R.id.btn_register);
         registerButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 registerButtonClick();
+            }
+        });
+
+        ImageView profilePictureImageView = findViewById(R.id.iv_profile_picture);
+        userImageSelector = new UserImageSelector(this, profilePictureImageView);
+        Button choosePictureButton = findViewById(R.id.btn_choose_picture);
+        choosePictureButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                userImageSelector.showImageSourceDialog();
             }
         });
 
@@ -47,6 +59,7 @@ public class RegistrationActivity extends AppCompatActivity {
         registrationManager.startRegistration(
                 emailEditText.getText().toString(),
                 passwordEditText.getText().toString(),
+                userImageSelector.createImageFile(),
                 new RegistrationManager.OnResultCallback(){
                     @Override
                     public void onResult(boolean success, String message) {
