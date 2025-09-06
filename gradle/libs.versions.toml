@@ -10,7 +10,7 @@ constraintlayout = "2.1.4"
 googleGmsGoogleServices = "4.4.2"
 firebaseAuth = "23.2.1"
 firebaseFirestore = "25.1.4"
-okhttp = "5.1.0"
+okhttp = "4.12.0"
 retrofit = "3.0.0"
 glide = "4.16.0"
 

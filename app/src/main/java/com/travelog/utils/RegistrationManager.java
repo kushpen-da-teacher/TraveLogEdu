@@ -11,8 +11,11 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RegistrationManager {
     private static final String TAG = "RegistrationManager";
@@ -25,18 +28,21 @@ public class RegistrationManager {
     private int registrationPhase;
 
 
-    String email;
-    String password;
+    private String email;
+    private String password;
 
-    File imageFile;
+    private String nickname;
+    private int age;
 
-    Activity activity;
+    private File imageFile;
 
-    OnResultCallback onResultCallback;
+    private Activity activity;
 
-    FirebaseAuth auth;
+    private OnResultCallback onResultCallback;
 
-    String userId;
+    private FirebaseAuth auth;
+
+    private String userId;
 
     public RegistrationManager(Activity activity) {
         Log.d(TAG, "RegistrationManager: started");
@@ -50,12 +56,16 @@ public class RegistrationManager {
 
     public void startRegistration(String email,
                                   String password,
+                                  String nickname,
+                                  int age,
                                   File imageFile,
                                   OnResultCallback onResultCallback)
     {
         this.onResultCallback = onResultCallback;
         this.email = email;
         this.password = password;
+        this.nickname = nickname;
+        this.age = age;
         this.imageFile = imageFile;
         executeNextPhase();
     }
@@ -181,9 +191,23 @@ public class RegistrationManager {
         });
     }
 
-
     private void saveUserToFirestore() {
-        phaseDone();
-    }
+        Log.d(TAG, "Saving user to Firestore. UID: " + userId + ", Nickname: " + nickname + ", Age: " + age);
+        Map<String, Object> userMap = new HashMap<>();
+        userMap.put("nickname", nickname);
+        userMap.put("age", age);
 
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        db.collection("users").document(userId)
+                .set(userMap)
+                .addOnSuccessListener(aVoid -> {
+                    Log.i(TAG, "User document created in Firestore for UID: " + userId);
+                    phaseDone();
+                })
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Failed to save user data to Firestore", e);
+                    phaseFailed("Failed to save user data: " + e.getMessage());
+                });
+    }
 }

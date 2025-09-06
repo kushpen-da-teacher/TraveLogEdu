@@ -21,6 +21,8 @@ public class RegistrationActivity extends AppCompatActivity {
 
     private EditText emailEditText;
     private EditText passwordEditText;
+    private EditText nicknameEditText;
+    private EditText ageEditText;
     private UserImageSelector userImageSelector;
 
     @Override
@@ -31,6 +33,8 @@ public class RegistrationActivity extends AppCompatActivity {
 
         emailEditText = findViewById(R.id.et_email);
         passwordEditText = findViewById(R.id.et_password);
+        nicknameEditText = findViewById(R.id.et_nickname);
+        ageEditText = findViewById(R.id.et_age);
 
         Button registerButton = findViewById(R.id.btn_register);
         registerButton.setOnClickListener(new View.OnClickListener() {
@@ -59,6 +63,8 @@ public class RegistrationActivity extends AppCompatActivity {
         registrationManager.startRegistration(
                 emailEditText.getText().toString(),
                 passwordEditText.getText().toString(),
+                nicknameEditText.getText().toString(),
+                Integer.parseInt(ageEditText.getText().toString()),
                 userImageSelector.createImageFile(),
                 new RegistrationManager.OnResultCallback(){
                     @Override
