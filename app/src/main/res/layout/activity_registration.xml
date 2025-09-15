@@ -72,6 +72,11 @@
         android:inputType="number"
         android:layout_marginBottom="12dp" />
 
+    <Spinner
+        android:id="@+id/spnr_level"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
     <Button
         android:id="@+id/btn_register"
         android:layout_width="match_parent"

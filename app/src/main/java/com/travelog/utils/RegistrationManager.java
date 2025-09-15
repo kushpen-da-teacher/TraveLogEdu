@@ -34,6 +34,8 @@ public class RegistrationManager {
     private String nickname;
     private int age;
 
+    private int level;
+
     private File imageFile;
 
     private Activity activity;
@@ -58,6 +60,7 @@ public class RegistrationManager {
                                   String password,
                                   String nickname,
                                   int age,
+                                  int level,
                                   File imageFile,
                                   OnResultCallback onResultCallback)
     {
@@ -66,6 +69,7 @@ public class RegistrationManager {
         this.password = password;
         this.nickname = nickname;
         this.age = age;
+        this.level = level;
         this.imageFile = imageFile;
         executeNextPhase();
     }
@@ -196,6 +200,7 @@ public class RegistrationManager {
         Map<String, Object> userMap = new HashMap<>();
         userMap.put("nickname", nickname);
         userMap.put("age", age);
+        userMap.put("level", level);
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 

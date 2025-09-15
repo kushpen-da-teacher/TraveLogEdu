@@ -4,9 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,6 +25,9 @@ public class RegistrationActivity extends AppCompatActivity {
     private EditText passwordEditText;
     private EditText nicknameEditText;
     private EditText ageEditText;
+
+    Spinner spinner;
+
     private UserImageSelector userImageSelector;
 
     @Override
@@ -35,6 +40,8 @@ public class RegistrationActivity extends AppCompatActivity {
         passwordEditText = findViewById(R.id.et_password);
         nicknameEditText = findViewById(R.id.et_nickname);
         ageEditText = findViewById(R.id.et_age);
+        spinner = findViewById(R.id.spnr_level);
+        initSpinner();
 
         Button registerButton = findViewById(R.id.btn_register);
         registerButton.setOnClickListener(new View.OnClickListener() {
@@ -65,6 +72,7 @@ public class RegistrationActivity extends AppCompatActivity {
                 passwordEditText.getText().toString(),
                 nicknameEditText.getText().toString(),
                 Integer.parseInt(ageEditText.getText().toString()),
+                Integer.parseInt(spinner.getSelectedItem().toString()),
                 userImageSelector.createImageFile(),
                 new RegistrationManager.OnResultCallback(){
                     @Override
@@ -81,4 +89,19 @@ public class RegistrationActivity extends AppCompatActivity {
                     }
                 });
     }
+
+    private void initSpinner()
+    {
+        // Create an array of options
+        String[] options = {"1", "2", "3", "4", "5"};
+
+        // Create an ArrayAdapter using the string array and a default spinner layout
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, options);
+        // Specify the layout to use when the list of choices appears
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // Apply the adapter to the spinner
+        spinner.setAdapter(adapter);
+    }
+
 }
