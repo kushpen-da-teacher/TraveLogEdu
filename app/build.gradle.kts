@@ -47,18 +47,17 @@ dependencies {
     implementation (libs.converter.gson)
     implementation (libs.okhttp)
 
-    // Import the BoM for the Firebase platform
-    implementation (platform("com.google.firebase:firebase-bom:34.4.0"))
+    // BOM
+    implementation(platform(libs.firebase.bom))
 
-    // Declare the dependencies for the desired Firebase products without specifying versions
-    // For example, declare the dependencies for Firebase Authentication and Cloud Firestore
-    implementation ("com.google.firebase:firebase-auth")
-    implementation ("com.google.firebase:firebase-firestore")
-    implementation("com.google.firebase:firebase-ai")
+    // Firebase (ללא גרסאות)
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.ai)
 
-    // Required for one-shot operations (to use `ListenableFuture` from Guava Android)
-    implementation("com.google.guava:guava:31.0.1-android")
+    // One-shot (Guava ListenableFuture)
+    implementation(libs.guava)
 
-    // Required for streaming operations (to use `Publisher` from Reactive Streams)
-    implementation("org.reactivestreams:reactive-streams:1.0.4")
+    // Streaming (Reactive Streams Publisher)
+    implementation(libs.reactive.streams)
 }
