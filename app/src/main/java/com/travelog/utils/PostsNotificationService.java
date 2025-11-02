@@ -167,15 +167,15 @@ public class PostsNotificationService extends Service {
 
 
         String nickName = "N/A";
-        String body = "N/A";
+        String title = "N/A";
 
 
-        if(post.get("nickName") != null)
-            nickName = post.get("nickName").toString();
+        if(post.get("ownerNickname") != null)
+            nickName = post.get("ownerNickname").toString();
 
 
-        if(post.get("body") != null)
-            body = post.get("body").toString();
+        if(post.get("title") != null)
+            title = post.get("title").toString();
 
 
         // Create an Intent for the activity you want to start.
@@ -195,7 +195,7 @@ public class PostsNotificationService extends Service {
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, POST_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
                 .setContentTitle(nickName)
-                .setContentText(body)
+                .setContentText(title)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setContentIntent(resultPendingIntent);
 

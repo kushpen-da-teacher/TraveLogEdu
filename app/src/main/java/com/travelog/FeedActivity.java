@@ -1,7 +1,10 @@
 package com.travelog;
 
+import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -9,7 +12,10 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -43,6 +49,21 @@ public class FeedActivity extends AppCompatActivity {
     private PostsAdapter postsAdapter;
 
     private List<TravelPost> posts;
+
+    private final ActivityResultLauncher<String> requestPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (isGranted) {
+                    // Permission is granted. You can now start your service
+                    // or expect notifications to work.
+                    Log.d("FeedActivity", "Notification permission granted.");
+                } else {
+                    // Explain to the user that the feature is unavailable because the
+                    // feature requires a permission that the user has denied.
+                    // You can show a Toast or a Snackbar.
+                    Log.d("FeedActivity", "Notification permission denied.");
+                    // Optionally, show a message explaining why you need the permission.
+                }
+            });
 
     private static final String TAG = "FeedActivity";
 
@@ -88,6 +109,8 @@ public class FeedActivity extends AppCompatActivity {
         posts = new ArrayList<>();
         initRecyclerView();
         registerToNewPosts();
+
+        askNotificationPermission();
     }
 
     private void initRecyclerView()
@@ -179,6 +202,25 @@ public class FeedActivity extends AppCompatActivity {
 
         Log.d(TAG, "onPause: done");
     }
+
+    // Add this method to your FeedActivity
+    private void askNotificationPermission() {
+        // This is only necessary for API level 33 and above.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) { // TIRAMISU is API 33
+            // Check if the permission has already been granted.
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
+                    PackageManager.PERMISSION_GRANTED) {
+                // Permission is already granted.
+                Log.d("FeedActivity", "Permission already granted.");
+            } else {
+                // Directly ask for the permission.
+                // The registered ActivityResultCallback gets the result of this request.
+                Log.d("FeedActivity", "Requesting notification permission.");
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
+    }
+
 
 }
 
