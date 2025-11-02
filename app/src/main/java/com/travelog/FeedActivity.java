@@ -9,7 +9,6 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -26,10 +25,13 @@ import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.travelog.utils.PostsAdapter;
+import com.travelog.utils.PostsNotificationService;
 import com.travelog.utils.TravelPost;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.annotation.Nullable;
 
 public class FeedActivity extends AppCompatActivity {
 
@@ -148,5 +150,35 @@ public class FeedActivity extends AppCompatActivity {
             }
         });
     }
+
+    @Override
+    public void onResume() {
+        Log.d(TAG, "onResume: start");
+        super.onResume();
+
+
+        Intent serviceIntent = new Intent(this, PostsNotificationService.class);
+        serviceIntent.putExtra("START_NOTIF", false);
+        this.startService(serviceIntent);
+
+
+        Log.d(TAG, "onResume: done");
+    }
+
+
+    @Override
+    public void onPause() {
+        Log.d(TAG, "onPause: start");
+        super.onPause();
+
+
+        Intent serviceIntent = new Intent(this, PostsNotificationService.class);
+        serviceIntent.putExtra("START_NOTIF", true);
+        this.startService(serviceIntent);
+
+
+        Log.d(TAG, "onPause: done");
+    }
+
 }
 
