@@ -60,4 +60,6 @@ dependencies {
 
     // Streaming (Reactive Streams Publisher)
     implementation(libs.reactive.streams)
+
+    implementation("androidx.lifecycle:lifecycle-process:2.8.3") // Use the latest version
 }
