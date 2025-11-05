@@ -1,44 +1,48 @@
-package com.travelog.utils;
+    package com.travelog.utils;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import androidx.annotation.NonNull;
-import androidx.lifecycle.DefaultLifecycleObserver;
-import androidx.lifecycle.LifecycleOwner;
+    import android.content.Context;
+    import android.content.Intent;
+    import android.os.Build;
+    import android.util.Log;
 
-public class AppLifecycleObserver implements DefaultLifecycleObserver {
+    import androidx.annotation.NonNull;
+    import androidx.lifecycle.DefaultLifecycleObserver;
+    import androidx.lifecycle.LifecycleOwner;
 
-    private final Context context;
+    public class AppLifecycleObserver implements DefaultLifecycleObserver {
 
-    public AppLifecycleObserver(Context context) {
-        // Use application context to avoid memory leaks
-        this.context = context.getApplicationContext();
-    }
+        private final Context context;
 
-    @Override
-    public void onResume(@NonNull LifecycleOwner owner) {
-        // App moved to the FOREGROUND
-        // Log.d("AppLifecycle", "App is in FOREGROUND");
+        private static final String TAG = "AppLifecycleObserver";
 
-        // Stop your notification service
-        Intent serviceIntent = new Intent(context, YourNotificationService.class);
-        context.stopService(serviceIntent);
-    }
+        public AppLifecycleObserver(Context context) {
+            // Use application context to avoid memory leaks
+            this.context = context.getApplicationContext();
+        }
 
-    @Override
-    public void onStop(@NonNull LifecycleOwner owner) {
-        // App moved to the BACKGROUND
-        // Log.d("AppLifecycle", "App is in BACKGROUND");
+        @Override
+        public void onResume(@NonNull LifecycleOwner owner) {
+            // App moved to the FOREGROUND
+            Log.d(TAG, "App is in FOREGROUND");
 
-        // Start your notification service
-        Intent serviceIntent = new Intent(context, YourNotificationService.class);
+            // Stop your notification service
+            Intent serviceIntent = new Intent(context, PostsNotificationService.class);
+            context.stopService(serviceIntent);
+        }
 
-        // Handle background service restrictions on Android 8 (Oreo) and above
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.startForegroundService(serviceIntent);
-        } else {
-            context.startService(serviceIntent);
+        @Override
+        public void onStop(@NonNull LifecycleOwner owner) {
+            // App moved to the BACKGROUND
+            Log.d(TAG, "App is in BACKGROUND");
+
+            // Start your notification service
+            Intent serviceIntent = new Intent(context, PostsNotificationService.class);
+
+            // Handle background service restrictions on Android 8 (Oreo) and above
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(serviceIntent);
+            } else {
+                context.startService(serviceIntent);
+            }
         }
     }
-}

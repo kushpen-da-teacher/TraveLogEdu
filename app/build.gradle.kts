@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)
+    implementation(libs.lifecycle.process)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
@@ -50,7 +51,7 @@ dependencies {
     // BOM
     implementation(platform(libs.firebase.bom))
 
-    // Firebase (ללא גרסאות)
+    // Firebase
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.ai)
@@ -61,5 +62,5 @@ dependencies {
     // Streaming (Reactive Streams Publisher)
     implementation(libs.reactive.streams)
 
-    implementation("androidx.lifecycle:lifecycle-process:2.8.3") // Use the latest version
+    implementation("androidx.lifecycle:lifecycle-process:2.8.3")
 }

@@ -174,35 +174,6 @@ public class FeedActivity extends AppCompatActivity {
         });
     }
 
-    @Override
-    public void onResume() {
-        Log.d(TAG, "onResume: start");
-        super.onResume();
-
-
-        Intent serviceIntent = new Intent(this, PostsNotificationService.class);
-        serviceIntent.putExtra("START_NOTIF", false);
-        this.startService(serviceIntent);
-
-
-        Log.d(TAG, "onResume: done");
-    }
-
-
-    @Override
-    public void onPause() {
-        Log.d(TAG, "onPause: start");
-        super.onPause();
-
-
-        Intent serviceIntent = new Intent(this, PostsNotificationService.class);
-        serviceIntent.putExtra("START_NOTIF", true);
-        this.startService(serviceIntent);
-
-
-        Log.d(TAG, "onPause: done");
-    }
-
     // Add this method to your FeedActivity
     private void askNotificationPermission() {
         // This is only necessary for API level 33 and above.

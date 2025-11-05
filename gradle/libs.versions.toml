@@ -14,6 +14,7 @@ glide = "4.16.0"
 firebase-bom = "34.4.0"
 guava = "31.0.1-android"
 reactivestreams = "1.0.4"
+lifecycleProcess = "2.9.4"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -35,6 +36,7 @@ firebase-ai = { module = "com.google.firebase:firebase-ai" }
 # ספריות נוספות עם גרסה ישירה
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 reactive-streams = { module = "org.reactivestreams:reactive-streams", version.ref = "reactivestreams" }
+lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-process", version.ref = "lifecycleProcess" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

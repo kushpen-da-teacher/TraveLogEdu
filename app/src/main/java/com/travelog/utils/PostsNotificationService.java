@@ -32,18 +32,9 @@ import javax.annotation.Nullable;
 public class PostsNotificationService extends Service {
     private static final String POST_CHANNEL_ID = "POST_CHANNEL_ID";
 
-
-    private boolean mSendNotification;
-
-
     private boolean mAfterFirstDBLoad;
 
-
-    private static boolean mIsRunning;
     private static final String TAG = "PostsNotificationService";
-
-
-
 
     @Override
     public void onCreate()
@@ -57,27 +48,10 @@ public class PostsNotificationService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         Log.d(TAG, "onStartCommand: start");
 
+        mAfterFirstDBLoad = false;
+        createPostNotificationChannel();
+        listenToChangesInPosts();
 
-
-
-        if(!mIsRunning)
-        {
-            mSendNotification = true;
-            mAfterFirstDBLoad = false;
-            createPostNotificationChannel();
-            listenToChangesInPosts();
-
-
-            mIsRunning = true;
-        }
-
-
-        if(intent.hasExtra("START_NOTIF"))
-        {
-            boolean startNotif = intent.getBooleanExtra("START_NOTIF", false);
-            Log.d(TAG, "onStartCommand: start notification: "+startNotif);
-            mSendNotification = startNotif;
-        }
         // If we get killed, after returning from here, restart
         Log.d(TAG, "onStartCommand: done");
         return START_STICKY;
@@ -94,8 +68,7 @@ public class PostsNotificationService extends Service {
     @Override
     public void onDestroy() {
         Log.d(TAG, "onDestroy: start");
-        mSendNotification = false;
-        mIsRunning = false;
+
         Log.d(TAG, "onDestroy: done");
     }
 
@@ -149,14 +122,6 @@ public class PostsNotificationService extends Service {
     private void sendPostNotification(Map<String,Object> post, int notificationId)
     {
         Log.d(TAG, "sendPostNotification: start");
-
-
-        if(!mSendNotification)
-        {
-            Log.d(TAG, "sendPostNotification: notifications are off");
-            return;
-        }
-
 
         NotificationManager notificationManager = getSystemService(NotificationManager.class);
         if (notificationManager == null || !notificationManager.areNotificationsEnabled())
@@ -224,10 +189,5 @@ public class PostsNotificationService extends Service {
             notificationManager.createNotificationChannel(channel);
         }
         Log.d(TAG, "createPostNotificationChannel: done");
-    }
-
-
-    public static boolean isRunning() {
-        return mIsRunning;
     }
 }
