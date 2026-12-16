@@ -63,4 +63,5 @@ dependencies {
     implementation(libs.reactive.streams)
 
     implementation("androidx.lifecycle:lifecycle-process:2.8.3")
+    implementation(libs.work.runtime)
 }

@@ -21,6 +21,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentChange;
@@ -32,10 +35,12 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.travelog.utils.PostsAdapter;
 import com.travelog.utils.PostsNotificationService;
+import com.travelog.utils.ReminderWorker;
 import com.travelog.utils.TravelPost;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import javax.annotation.Nullable;
 
@@ -53,15 +58,10 @@ public class FeedActivity extends AppCompatActivity {
     private final ActivityResultLauncher<String> requestPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
                 if (isGranted) {
-                    // Permission is granted. You can now start your service
-                    // or expect notifications to work.
                     Log.d("FeedActivity", "Notification permission granted.");
+                    startPeriodicReminders();
                 } else {
-                    // Explain to the user that the feature is unavailable because the
-                    // feature requires a permission that the user has denied.
-                    // You can show a Toast or a Snackbar.
                     Log.d("FeedActivity", "Notification permission denied.");
-                    // Optionally, show a message explaining why you need the permission.
                 }
             });
 
@@ -190,6 +190,20 @@ public class FeedActivity extends AppCompatActivity {
                 requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
             }
         }
+    }
+
+    public void startPeriodicReminders() {
+        Log.d(TAG, "startPeriodicReminders: start");
+        PeriodicWorkRequest reminderRequest =
+                new PeriodicWorkRequest.Builder(ReminderWorker.class, 3, TimeUnit.MINUTES)
+                        .build();
+
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "hourly-reminder",
+                ExistingPeriodicWorkPolicy.KEEP,
+                reminderRequest
+        );
+        Log.d(TAG, "startPeriodicReminders: end");
     }
 
 

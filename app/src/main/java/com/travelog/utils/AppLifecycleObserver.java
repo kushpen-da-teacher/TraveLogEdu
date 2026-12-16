@@ -10,7 +10,7 @@
     import androidx.lifecycle.LifecycleOwner;
 
     public class AppLifecycleObserver implements DefaultLifecycleObserver {
-
+        public static boolean isAppInForeground = false;
         private final Context context;
 
         private static final String TAG = "AppLifecycleObserver";
@@ -25,6 +25,8 @@
             // App moved to the FOREGROUND
             Log.d(TAG, "App is in FOREGROUND");
 
+            isAppInForeground = true;
+
             // Stop your notification service
             Intent serviceIntent = new Intent(context, PostsNotificationService.class);
             context.stopService(serviceIntent);
@@ -34,6 +36,8 @@
         public void onStop(@NonNull LifecycleOwner owner) {
             // App moved to the BACKGROUND
             Log.d(TAG, "App is in BACKGROUND");
+
+            isAppInForeground = false;
 
             // Start your notification service
             Intent serviceIntent = new Intent(context, PostsNotificationService.class);

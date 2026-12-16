@@ -50,6 +50,8 @@ public class PostsNotificationService extends Service {
 
         mAfterFirstDBLoad = false;
         createPostNotificationChannel();
+
+        sendNotification("Best Travel App Ever","",1, true);
         listenToChangesInPosts();
 
         // If we get killed, after returning from here, restart
@@ -123,25 +125,37 @@ public class PostsNotificationService extends Service {
     {
         Log.d(TAG, "sendPostNotification: start");
 
-        NotificationManager notificationManager = getSystemService(NotificationManager.class);
-        if (notificationManager == null || !notificationManager.areNotificationsEnabled())
-        {
-            Log.d(TAG, "sendPostNotification: notifications are not allowed");
-            return;
-        }
-
-
         String nickName = "N/A";
         String title = "N/A";
+        String description = "N/A";
 
 
         if(post.get("ownerNickname") != null)
             nickName = post.get("ownerNickname").toString();
 
-
         if(post.get("title") != null)
             title = post.get("title").toString();
 
+        if(post.get("description") != null)
+            description = post.get("description").toString();
+
+        String content = title + "\n" + description.substring(0,Math.min(description.length(),100));
+
+        sendNotification(nickName, content, notificationId, false);
+
+        Log.d(TAG, "sendPostNotification: done");
+    }
+
+    private void sendNotification(String title, String content, int notificationId, boolean startForeground)
+    {
+        Log.d(TAG, "sendNotification: start");
+
+        NotificationManager notificationManager = getSystemService(NotificationManager.class);
+        if (notificationManager == null || !notificationManager.areNotificationsEnabled())
+        {
+            Log.d(TAG, "sendNotification: notifications are not allowed");
+            return;
+        }
 
         // Create an Intent for the activity you want to start.
         Intent resultIntent = new Intent(getApplicationContext(), FeedActivity.class);
@@ -154,22 +168,21 @@ public class PostsNotificationService extends Service {
                 stackBuilder.getPendingIntent(0,
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-
-
-
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, POST_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
-                .setContentTitle(nickName)
-                .setContentText(title)
+                .setContentTitle(title)
+                .setContentText(content)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setContentIntent(resultPendingIntent);
 
-
         Notification notification = builder.build();
-        notificationManager.notify(notificationId, notification);
 
+        if(startForeground)
+            startForeground(notificationId, notification);
+        else
+            notificationManager.notify(notificationId, notification);
 
-        Log.d(TAG, "sendPostNotification: done");
+        Log.d(TAG, "sendNotification: done");
     }
 
 
